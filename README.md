@@ -33,7 +33,3 @@ It needs ESP-IDF 6.1.
 idf.py set-target esp32      # or esp32s3
 idf.py build
 ```
-
-## License
-
-[GPL-3.0](LICENSE)
