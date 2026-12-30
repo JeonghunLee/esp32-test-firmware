@@ -327,6 +327,6 @@ void app_main(void)
         xSemaphoreTake(output, portMAX_DELAY);
         tick();
         xSemaphoreGive(output);
-        vTaskDelayUntil(&last, pdMS_TO_TICKS(tick_count % 2 ? 1400 : 600));
+        vTaskDelayUntil(&last, pdMS_TO_TICKS(1000));
     }
 }
