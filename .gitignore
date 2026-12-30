@@ -1,0 +1,4 @@
+# Results of builds
+build*/
+sdkconfig
+sdkconfig.old

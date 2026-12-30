@@ -1,0 +1,12 @@
+# The smallest settings that the tests need, for every chip. IDF_TARGET selects the chip; without it, it is the ESP32.
+# sdkconfig.defaults.esp32s3 has what is different there.
+# JTAG uses GPIO 12 to 15, so the firmware must not use these pins.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# After a crash, print the report and restart, also when OpenOCD was connected before.
+CONFIG_ESP_DEBUG_OCDAWARE=n
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+# Wi-Fi needs more than the 1 MB of the smallest partition table.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# FreeRTOS measures how long each task runs, for the test "tasks".
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
