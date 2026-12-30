@@ -1,4 +1,4 @@
-# esp32_test
+# esp32-test-firmware
 
 Test firmware for the ESP32, the ESP32-S3, and the virtual ESP32 (QEMU). It belongs to the [AI-driven Embedded Development Platform](https://github.com/JeonghunLee/AI-driven-Embedded-Development-Platform), where AI agents build, flash, and test boards on a Linux server.
 
