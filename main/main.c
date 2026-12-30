@@ -284,10 +284,7 @@ static void echo(void *unused)
         int count = uart_read_bytes(CONSOLE, data, sizeof(data), pdMS_TO_TICKS(20));
         if (count <= 0) continue;
         xSemaphoreTake(output, portMAX_DELAY);
-        uint8_t reply[32];
-        int size = count < (int)sizeof(reply) ? count : (int)sizeof(reply);
-        memcpy(reply, data, size);
-        uart_write_bytes(CONSOLE, reply, size);
+        uart_write_bytes(CONSOLE, data, count);
         uart_wait_tx_done(CONSOLE, portMAX_DELAY);
         for (int index = 0; index < count; index++) {
             if (data[index] == '!') length = 0;  // a command begins, whatever came before
