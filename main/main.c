@@ -284,6 +284,7 @@ static void echo(void *unused)
         int count = uart_read_bytes(CONSOLE, data, sizeof(data), pdMS_TO_TICKS(20));
         if (count <= 0) continue;
         xSemaphoreTake(output, portMAX_DELAY);
+        for (int index = 0; index < count; index++) data[index] &= 0x7f;
         uart_write_bytes(CONSOLE, data, count);
         uart_wait_tx_done(CONSOLE, portMAX_DELAY);
         for (int index = 0; index < count; index++) {
