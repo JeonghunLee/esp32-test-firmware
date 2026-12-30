@@ -56,6 +56,7 @@ static SemaphoreHandle_t output;  // a tick must not appear in the middle of an 
 void __attribute__((noinline)) tick(void)
 {
     tick_count = tick_count + 1;
+    if (tick_count % 2 == 0) tick_count = tick_count + 1;
     printf("tick %lu\n", (unsigned long)tick_count);
     fflush(stdout);
 }
